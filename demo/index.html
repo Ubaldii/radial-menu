@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RadialMenu — demo</title>
+<link rel="stylesheet" href="../src/radial-menu.css" />
+<style>
+  :root { --bg:#0c0d10; --panel:#141519; --line:#2a2d34; --text:#e7e8ec; --muted:#9aa0aa; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; padding:40px 24px 80px; }
+  header, main, footer { max-width:1280px; margin:0 auto; }
+  h1 { font-size:28px; margin:0 0 8px; letter-spacing:-.01em; }
+  header p { color:var(--muted); margin:0 0 32px; line-height:1.6; max-width:680px; }
+  main { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:860px) { main { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .card.wide { grid-column:1 / -1; }
+  .bar { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); }
+  .bar b { font-size:14px; }
+  .bar code { font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:3px 8px; }
+  .stage { position:relative; height:480px; display:grid; place-items:center; }
+  .status { position:absolute; top:16px; right:18px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .status b { color:var(--text); }
+  .neon .stage { background:radial-gradient(ellipse at center,#0a1418 0%,#050709 70%); }
+  .liquid .stage { height:560px; background:
+      radial-gradient(circle at 22% 30%,rgba(99,102,241,.55),transparent 38%),
+      radial-gradient(circle at 78% 62%,rgba(236,72,153,.45),transparent 40%),
+      radial-gradient(circle at 50% 95%,rgba(34,211,238,.40),transparent 42%),
+      radial-gradient(circle at 88% 12%,rgba(251,146,60,.35),transparent 35%),
+      #0d0f1a; }
+  .liquid .status { color:rgba(255,255,255,.75); }
+  .liquid .rm-root { --rm-size:420px; --rm-fab-size:132px; --rm-fab-font:18px; }
+  footer { margin-top:32px; color:var(--muted); font-size:13px; line-height:1.7; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RadialMenu</h1>
+  <p>Click the centre button to open the wheel, click a slice to navigate. Keyboard: <kbd>↓</kbd> on the button opens it, arrows move between slices, <kbd>Enter</kbd> selects, <kbd>Esc</kbd> closes.</p>
+</header>
+
+<main>
+  <section class="card glass">
+    <div class="bar"><b>01 · Dark Glass</b><code>variant: 'glass'</code></div>
+    <div class="stage"><div class="status">Section: <b data-status>Dashboard</b></div><div data-menu="glass"></div></div>
+  </section>
+  <section class="card neon">
+    <div class="bar"><b>02 · Neon</b><code>variant: 'neon'</code></div>
+    <div class="stage"><div class="status">Section: <b data-status>Dashboard</b></div><div data-menu="neon"></div></div>
+  </section>
+  <section class="card liquid wide">
+    <div class="bar"><b>03 · Liquid Glass</b><code>variant: 'liquid'</code></div>
+    <div class="stage"><div class="status">Section: <b data-status>Dashboard</b></div><div data-menu="liquid"></div></div>
+  </section>
+</main>
+
+<footer>Vanilla JS + SVG + CSS, zero dependencies. Wrappers for jQuery, React and Angular are in <code>wrappers/</code>.</footer>
+
+<script src="../src/radial-menu.js"></script>
+<script>
+  var sections = [
+    { id: 'dashboard', label: 'Dashboard', icon: 'grid',   url: '#dashboard' },
+    { id: 'catalog',   label: 'Catalog',   icon: 'cube',   url: '#catalog' },
+    { id: 'gallery',   label: 'Gallery',   icon: 'image',  url: '#gallery' },
+    { id: 'profile',   label: 'Profile',   icon: 'user',   url: '#profile' },
+    { id: 'settings',  label: 'Settings',  icon: 'gear',   url: '#settings' },
+    { id: 'help',      label: 'Help',      icon: 'help',   url: '#help' }
+  ];
+  document.querySelectorAll('[data-menu]').forEach(function (el) {
+    var status = el.parentElement.querySelector('[data-status]');
+    RadialMenu.mount(el, {
+      sections: sections,
+      activeId: 'dashboard',
+      variant: el.getAttribute('data-menu'),
+      fabLabel: el.getAttribute('data-menu') === 'liquid' ? 'HOME' : 'MENU',
+      position: 'static',
+      onNavigate: function (s) { status.textContent = s.label; }
+    });
+  });
+</script>
+</body>
+</html>

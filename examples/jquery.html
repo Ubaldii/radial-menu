@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RadialMenu — jQuery</title>
+<link rel="stylesheet" href="../src/radial-menu.css" />
+<style>body{margin:0;min-height:100vh;background:#050709;color:#e7e8ec;font-family:system-ui,sans-serif;padding:40px}</style>
+</head>
+<body>
+<h1>jQuery</h1>
+<p>Active: <b id="who">home</b></p>
+<div id="radial-menu"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../src/radial-menu.js"></script>
+<script src="../wrappers/jquery/jquery.radial-menu.js"></script>
+<script>
+  $('#radial-menu')
+    .radialMenu({
+      variant: 'neon',
+      fabLabel: 'HOME',
+      activeId: 'home',
+      sections: [
+        { id: 'home',     label: 'Home',     icon: 'home' },
+        { id: 'catalog',  label: 'Catalog',  icon: 'cube' },
+        { id: 'gallery',  label: 'Gallery',  icon: 'image' },
+        { id: 'profile',  label: 'Profile',  icon: 'user' },
+        { id: 'settings', label: 'Settings', icon: 'gear' },
+        { id: 'help',     label: 'Help',     icon: 'help' }
+      ]
+    })
+    .on('rm:navigate', function (e, section) {
+      e.preventDefault();               // stay on the page
+      $('#who').text(section.id);
+    });
+</script>
+</body>
+</html>
