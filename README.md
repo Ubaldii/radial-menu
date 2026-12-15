@@ -8,7 +8,7 @@ A radial navigation menu built with SVG, CSS and vanilla JavaScript. It has no d
 | Neon | `'neon'` | gaming HUD in neon teal |
 | Liquid Glass | `'liquid'` | frosted glass that blurs whatever is behind it |
 
-**[Live demo](https://YOUR-USER.github.io/radial-menu/)**
+**[Live demo](https://Ubaldii.github.io/radial-menu/)**
 
 ## Features
 
