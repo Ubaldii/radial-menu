@@ -48,6 +48,9 @@ The component never changes the page location itself: navigation is up to your `
 | `fabLabel` | `string` | `'MENU'` | |
 | `variant` | `'glass' \| 'neon' \| 'liquid'` | `'glass'` | |
 | `position` | `'fixed' \| 'static'` | `'fixed'` | |
+| `sliceColor` | `string` | variant's | main colour of the slices, any CSS colour (HEX, RGBA, …) |
+| `hoverColor` | `string` | variant's | slice colour under the mouse or keyboard focus |
+| `fabColor` | `string` | variant's | colour of the centre button |
 | `(navigate)` | `{ section, index }` | | after a slice is chosen |
 | `(toggled)` | `boolean` | | when the wheel opens or closes |
 

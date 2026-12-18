@@ -34,6 +34,7 @@ function App() {
         variant={variant}
         fabLabel="HOME"
         onNavigate={(s) => setActive(s.id)}
+        hoverColor={variant === "glass" ? "#2563eb" : undefined}
       />
     </>
   );

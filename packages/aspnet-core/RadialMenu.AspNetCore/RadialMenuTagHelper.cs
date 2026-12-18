@@ -45,6 +45,15 @@ public sealed class RadialMenuTagHelper : TagHelper
 
     public RadialMenuPosition Position { get; set; } = RadialMenuPosition.Fixed;
 
+    /// <summary>Main colour of the slices: any CSS colour (HEX, RGBA, …). Default: the variant's.</summary>
+    public string? SliceColor { get; set; }
+
+    /// <summary>Slice colour under the mouse or keyboard focus. Default: the variant's.</summary>
+    public string? HoverColor { get; set; }
+
+    /// <summary>Colour of the centre button. Default: the variant's.</summary>
+    public string? FabColor { get; set; }
+
     /// <summary>HTML id of the root element. Default: generated.</summary>
     public string? Id { get; set; }
 
@@ -70,7 +79,33 @@ public sealed class RadialMenuTagHelper : TagHelper
         output.AddClass("rm-root", _encoder);
         output.AddClass("rm-" + Variant.ToString().ToLowerInvariant(), _encoder);
         if (Position == RadialMenuPosition.Static) output.AddClass("rm-static", _encoder);
+        var colors = ColorStyle();
+        if (colors.Length > 0)
+        {
+            var existing = output.Attributes.TryGetAttribute("style", out var attr) ? attr.Value?.ToString() + ";" : "";
+            output.Attributes.SetAttribute("style", existing + colors);
+        }
         output.Content.SetHtmlContent(Render(id, sections, geo, activeIdx));
+    }
+
+    // Only characters that can appear in a CSS colour, so a value can't add other declarations.
+    private static readonly System.Text.RegularExpressions.Regex SafeColor =
+        new(@"^[#a-zA-Z0-9(),.%\s/+-]+$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    private string ColorStyle()
+    {
+        var sb = new StringBuilder();
+        void Add(string prop, string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return;
+            if (!SafeColor.IsMatch(value))
+                throw new ArgumentException($"\"{value}\" is not a valid CSS colour.", prop);
+            sb.Append(prop).Append(':').Append(value.Trim()).Append(';');
+        }
+        Add("--rm-color-slice", SliceColor);
+        Add("--rm-color-hover", HoverColor);
+        Add("--rm-color-fab", FabColor);
+        return sb.ToString();
     }
 
     private int FindActive(List<RadialMenuSection> sections)

@@ -36,6 +36,9 @@ The slice whose `asp-controller` matches the current request is lit automaticall
 | `fab-label` | `string` | `MENU` | |
 | `active-id` | `string` | current controller, else first | |
 | `sections` | `IEnumerable<RadialMenuSection>` | — | sections built in code, instead of (or before) child tags |
+| `slice-color` | `string` | variant's | main colour of the slices, any CSS colour (HEX, RGBA, …) |
+| `hover-color` | `string` | variant's | slice colour under the mouse or keyboard focus |
+| `fab-color` | `string` | variant's | colour of the centre button |
 | `id` | `string` | generated | |
 
 ## `<radial-menu-section>`

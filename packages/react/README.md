@@ -30,6 +30,9 @@ export function Nav() {
 | `fabLabel` | `ReactNode` | `'MENU'` | |
 | `variant` | `'glass' \| 'neon' \| 'liquid'` | `'glass'` | |
 | `position` | `'fixed' \| 'static'` | `'fixed'` | |
+| `sliceColor` | `string` | variant's | main colour of the slices, any CSS colour (HEX, RGBA, …) |
+| `hoverColor` | `string` | variant's | slice colour under the mouse or keyboard focus |
+| `fabColor` | `string` | variant's | colour of the centre button |
 | `onNavigate` | `(section, index) => void` | goes to `section.url` | |
 | `onToggle` | `(open) => void` | — | |
 | `className`, `style` | | | applied to the root |

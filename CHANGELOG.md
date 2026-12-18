@@ -7,6 +7,7 @@
   - **React**: a TSX function component that renders the SVG itself, with hooks, `forwardRef` (`open`/`close`/`toggle`) and controlled or uncontrolled `activeId`. Custom icons are JSX.
   - **Angular**: a standalone component with signal inputs, `[(activeId)]` two-way binding, an SVG template and OnPush. Custom icons are shape lists, so nothing goes through `innerHTML`.
   - **ASP.NET Core**: a Razor class library with `<radial-menu>` and `<radial-menu-section>` tag helpers. The menu is rendered on the server, every slice is a real link, and the active slice follows the current controller.
+- New colour options on every platform: `sliceColor`, `hoverColor` and `fabColor` (`slice-color`, `hover-color`, `fab-color` in ASP.NET Core), any CSS colour. Unset colours keep the variant's. Vanilla and jQuery also get `setColors()`.
 - One stylesheet (`styles/radial-menu.css`) shared by every package, kept in sync by `npm run sync:css`.
 - `npm test` checks that all five implementations draw the same geometry and icons.
 - Fixed: hover colours were delayed by the opening stagger (up to 210 ms on the last slice).

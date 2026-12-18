@@ -61,6 +61,17 @@
     };
   }
 
+  /* option name → CSS custom property read by radial-menu.css */
+  var COLOR_VARS = { sliceColor: '--rm-color-slice', hoverColor: '--rm-color-hover', fabColor: '--rm-color-fab' };
+
+  function applyColors(host, colors) {
+    Object.keys(COLOR_VARS).forEach(function (key) {
+      if (!(key in colors)) return;
+      if (colors[key]) host.style.setProperty(COLOR_VARS[key], colors[key]);
+      else host.style.removeProperty(COLOR_VARS[key]);
+    });
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -124,6 +135,7 @@
 
     host.classList.add('rm-root', 'rm-' + variant);
     if (opts.position === 'static') host.classList.add('rm-static');
+    applyColors(host, opts);
     host.innerHTML =
       '<div class="rm-wheel"><div class="rm-frost" aria-hidden="true"></div>' + buildSVG(id, sections, geo) + '</div>' +
       '<button class="rm-fab" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="' + id + '-menu">' +
@@ -248,11 +260,14 @@
         host.classList.add('rm-' + variant);
       },
       setLabel: function (text) { fab.querySelector('.rm-fab-label').textContent = text; },
+      /** Change the colours: { sliceColor, hoverColor, fabColor }. null or '' goes back to the variant's colour. */
+      setColors: function (colors) { applyColors(host, colors || {}); },
       destroy: function () {
         clearTimeout(selectTimer);
         document.removeEventListener('click', onDocClick);
         document.removeEventListener('keydown', onDocKey);
         host.innerHTML = '';
+        applyColors(host, { sliceColor: null, hoverColor: null, fabColor: null });
         host.classList.remove('rm-root', 'rm-' + variant, 'rm-static', 'is-open');
       }
     };

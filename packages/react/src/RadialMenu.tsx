@@ -40,6 +40,12 @@ export interface RadialMenuProps {
   variant?: RadialMenuVariant;
   /** "fixed" (bottom centre of the viewport, default) or "static" (page flow). */
   position?: 'fixed' | 'static';
+  /** Main colour of the slices: any CSS colour (HEX, RGBA, …). Default: the variant's. */
+  sliceColor?: string;
+  /** Slice colour under the mouse or keyboard focus. Default: the variant's. */
+  hoverColor?: string;
+  /** Colour of the centre button. Default: the variant's. */
+  fabColor?: string;
   /** Called after a slice is chosen. Default: go to `section.url`. */
   onNavigate?: (section: RadialMenuSection, index: number) => void;
   /** Called when the wheel opens or closes. */
@@ -89,6 +95,9 @@ export const RadialMenu = forwardRef<RadialMenuHandle, RadialMenuProps>(function
     fabLabel = 'MENU',
     variant = 'glass',
     position = 'fixed',
+    sliceColor,
+    hoverColor,
+    fabColor,
     onNavigate,
     onToggle,
     className,
@@ -229,13 +238,21 @@ export const RadialMenu = forwardRef<RadialMenuHandle, RadialMenuProps>(function
     className,
   ].filter(Boolean).join(' ');
 
+  // Quick colours are CSS custom properties read by radial-menu.css.
+  const rootStyle = {
+    ...(sliceColor && { '--rm-color-slice': sliceColor }),
+    ...(hoverColor && { '--rm-color-hover': hoverColor }),
+    ...(fabColor && { '--rm-color-fab': fabColor }),
+    ...style,
+  } as CSSProperties;
+
   const slicesStyle = {
     '--rm-edge': `url(#${id}-edge)`,
     '--rm-active-fill': `url(#${id}-active)`,
   } as CSSProperties;
 
   return (
-    <div ref={rootRef} className={rootClass} style={style}>
+    <div ref={rootRef} className={rootClass} style={rootStyle}>
       <div ref={wheelRef} className="rm-wheel">
         <div className="rm-frost" aria-hidden="true" />
         <svg

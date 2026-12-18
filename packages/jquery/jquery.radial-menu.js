@@ -74,6 +74,9 @@
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
+  /* option name → CSS custom property read by radial-menu.css */
+  var COLOR_VARS = { sliceColor: '--rm-color-slice', hoverColor: '--rm-color-hover', fabColor: '--rm-color-fab' };
+
   /** Creates an SVG element as a jQuery object (jQuery's $('<tag>') would use the HTML namespace). */
   function $svg(tag, attrs) {
     return $(document.createElementNS(SVG_NS, tag)).attr(attrs || {});
@@ -177,6 +180,16 @@
         .toggleClass('rm-static', this.options.position === 'static')
         .empty()
         .append(this.$wheel, this.$fab, this.$tip);
+      this._applyColors(this.options);
+    },
+
+    _applyColors: function (colors) {
+      var el = this.$el[0];
+      $.each(COLOR_VARS, function (key, prop) {
+        if (!(key in colors)) return;
+        if (colors[key]) el.style.setProperty(prop, colors[key]);
+        else el.style.removeProperty(prop);
+      });
     },
 
     _bind: function () {
@@ -298,12 +311,19 @@
       this.options.fabLabel = text;
       this.$fab.children('.rm-fab-label').text(text);
     },
+    /** Change the colours: { sliceColor, hoverColor, fabColor }. null or '' goes back to the variant's colour. */
+    setColors: function (colors) {
+      var self = this;
+      $.each(COLOR_VARS, function (key) { if (colors && key in colors) self.options[key] = colors[key]; });
+      this._applyColors(colors || {});
+    },
     /** Read or change an option. Structural options re-render the menu. */
     option: function (key, value) {
       if (value === undefined) return this.options[key];
       if (key === 'variant') return this.setVariant(value);
       if (key === 'fabLabel') return this.setLabel(value);
       if (key === 'activeId') return this.setActive(value);
+      if (key in COLOR_VARS) { var c = {}; c[key] = value; return this.setColors(c); }
       this.options[key] = value;
       if (key === 'sections' || key === 'position') {
         var activeId = this.getActive().id;
@@ -323,6 +343,7 @@
       this.$fab.off(NS);
       this.$wheel.off(NS);
       this.$el.empty().removeClass('rm-root rm-glass rm-neon rm-liquid rm-static is-open');
+      this._applyColors({ sliceColor: null, hoverColor: null, fabColor: null });
     }
   };
 
@@ -355,6 +376,9 @@
     fabLabel: 'MENU',
     variant: 'glass',
     position: 'fixed',
+    sliceColor: null,
+    hoverColor: null,
+    fabColor: null,
     onNavigate: null,
     onToggle: null
   };

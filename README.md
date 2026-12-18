@@ -29,6 +29,7 @@ Every implementation behaves the same way:
 - ARIA: `aria-expanded` on the button and `role="menu"`/`menuitem` on the slices.
 - Several menus can share a page, because each instance gets unique SVG ids.
 - Ten built-in icons: `home`, `grid`, `cube`, `image`, `user`, `gear`, `help`, `mail`, `chart`, `search`.
+- Three colour options (slices, hover, centre button) take any HEX or RGBA colour on top of the variant.
 - Theming works through CSS custom properties, so you never need to edit the library.
 
 ## Quick start
@@ -98,6 +99,25 @@ import { RadialMenuComponent } from '@ubaldii/ngx-radial-menu';
 Each package's README has the full options and API.
 
 By default the menu is fixed at the bottom centre of the viewport. Use the `static` position to place it in the normal page flow.
+
+## Colours
+
+Pick a variant as a starting point, then change the three main colours with any CSS colour (HEX, RGBA, …). Each one you leave out keeps the variant's colour.
+
+| Colour | Vanilla / jQuery / React / Angular | ASP.NET Core | CSS property |
+|---|---|---|---|
+| Slices | `sliceColor` | `slice-color` | `--rm-color-slice` |
+| Slice under the mouse | `hoverColor` | `hover-color` | `--rm-color-hover` |
+| Centre button | `fabColor` | `fab-color` | `--rm-color-fab` |
+
+```js
+RadialMenu.mount('#radial-menu', {
+  variant: 'glass', sections,
+  sliceColor: '#1f2937', hoverColor: 'rgba(37, 99, 235, .8)', fabColor: '#0f172a'
+});
+```
+
+The demo has a card with colour pickers to try them.
 
 ## Theming
 

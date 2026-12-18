@@ -22,6 +22,7 @@ import {
     <radial-menu
       [variant]="variant"
       fabLabel="HOME"
+      hoverColor="rgba(255, 60, 172, .35)"
       [sections]="sections"
       [(activeId)]="active"
       (navigate)="go($event)" />

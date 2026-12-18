@@ -22,6 +22,12 @@ export interface RadialMenuOptions {
   variant?: RadialMenuVariant;
   /** "fixed" (bottom-centre of the viewport, default) or "static" (in the page flow). */
   position?: 'fixed' | 'static';
+  /** Main colour of the slices: any CSS colour (HEX, RGBA, …). Default: the variant's. */
+  sliceColor?: string;
+  /** Slice colour under the mouse or keyboard focus. Default: the variant's. */
+  hoverColor?: string;
+  /** Colour of the centre button. Default: the variant's. */
+  fabColor?: string;
   /** Called after a slice is chosen. Default: window.location.href = section.url. */
   onNavigate?: (section: RadialMenuSection, index: number) => void;
   /** Called when the wheel opens or closes. */
@@ -37,6 +43,8 @@ export interface RadialMenuInstance {
   getActive(): RadialMenuSection;
   setVariant(variant: RadialMenuVariant): void;
   setLabel(text: string): void;
+  /** null or '' goes back to the variant's colour. */
+  setColors(colors: Pick<RadialMenuOptions, 'sliceColor' | 'hoverColor' | 'fabColor'>): void;
   destroy(): void;
 }
 

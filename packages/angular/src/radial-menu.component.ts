@@ -64,6 +64,9 @@ let nextId = 0;
     '[class.rm-liquid]': 'safeVariant() === "liquid"',
     '[class.rm-static]': 'position() === "static"',
     '[class.is-open]': 'isOpen()',
+    '[style.--rm-color-slice]': 'sliceColor() || null',
+    '[style.--rm-color-hover]': 'hoverColor() || null',
+    '[style.--rm-color-fab]': 'fabColor() || null',
     '(document:click)': 'onDocumentClick($event)',
     '(document:keydown.escape)': 'onEscape()',
   },
@@ -78,6 +81,12 @@ export class RadialMenuComponent implements OnDestroy {
   readonly variant = input<RadialMenuVariant>('glass');
   /** "fixed" (bottom centre of the viewport, default) or "static" (page flow). */
   readonly position = input<'fixed' | 'static'>('fixed');
+  /** Main colour of the slices: any CSS colour (HEX, RGBA, …). Default: the variant's. */
+  readonly sliceColor = input<string | null | undefined>(undefined);
+  /** Slice colour under the mouse or keyboard focus. Default: the variant's. */
+  readonly hoverColor = input<string | null | undefined>(undefined);
+  /** Colour of the centre button. Default: the variant's. */
+  readonly fabColor = input<string | null | undefined>(undefined);
 
   /** Emitted after a slice is chosen. */
   readonly navigate = output<RadialMenuNavigateEvent>();
