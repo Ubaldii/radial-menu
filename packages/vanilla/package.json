@@ -1,0 +1,16 @@
+{
+  "name": "@ubaldii/radial-menu",
+  "version": "0.2.0",
+  "description": "Radial navigation menu in SVG + vanilla JavaScript, zero dependencies.",
+  "main": "radial-menu.js",
+  "types": "radial-menu.d.ts",
+  "style": "radial-menu.css",
+  "exports": {
+    ".": { "types": "./radial-menu.d.ts", "default": "./radial-menu.js" },
+    "./radial-menu.css": "./radial-menu.css"
+  },
+  "files": ["radial-menu.js", "radial-menu.d.ts", "radial-menu.css"],
+  "keywords": ["radial-menu", "pie-menu", "navigation", "svg", "vanilla-js"],
+  "repository": { "type": "git", "url": "https://github.com/Ubaldii/radial-menu.git", "directory": "packages/vanilla" },
+  "license": "MIT"
+}

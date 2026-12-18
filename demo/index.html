@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>RadialMenu — demo</title>
-<link rel="stylesheet" href="../src/radial-menu.css" />
+<link rel="stylesheet" href="../packages/vanilla/radial-menu.css" />
 <style>
   :root { --bg:#0c0d10; --panel:#141519; --line:#2a2d34; --text:#e7e8ec; --muted:#9aa0aa; }
   * { box-sizing: border-box; }
@@ -32,6 +32,10 @@
       #0d0f1a; }
   .liquid .status { color:rgba(255,255,255,.75); }
   .liquid .rm-root { --rm-size:420px; --rm-fab-size:132px; --rm-fab-font:18px; }
+  .custom .stage { background:radial-gradient(ellipse at center,#15171d 0%,#0c0d10 70%); }
+  .pickers { position:absolute; top:16px; left:18px; display:flex; gap:14px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .pickers label { display:flex; align-items:center; gap:6px; }
+  .pickers input { width:28px; height:22px; padding:0; border:1px solid var(--line); border-radius:4px; background:none; cursor:pointer; }
   footer { margin-top:32px; color:var(--muted); font-size:13px; line-height:1.7; }
   kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:11px; }
 </style>
@@ -55,11 +59,23 @@
     <div class="bar"><b>03 · Liquid Glass</b><code>variant: 'liquid'</code></div>
     <div class="stage"><div class="status">Section: <b data-status>Dashboard</b></div><div data-menu="liquid"></div></div>
   </section>
+  <section class="card custom wide">
+    <div class="bar"><b>04 · Custom colours</b><code>sliceColor · hoverColor · fabColor</code></div>
+    <div class="stage">
+      <div class="pickers">
+        <label>Slices <input type="color" data-color="sliceColor" value="#1f2937"></label>
+        <label>Hover <input type="color" data-color="hoverColor" value="#2563eb"></label>
+        <label>Button <input type="color" data-color="fabColor" value="#0f172a"></label>
+      </div>
+      <div class="status">Section: <b data-status>Dashboard</b></div>
+      <div data-menu="custom"></div>
+    </div>
+  </section>
 </main>
 
-<footer>Vanilla JS + SVG + CSS, zero dependencies. Wrappers for jQuery, React and Angular are in <code>wrappers/</code>.</footer>
+<footer>Vanilla JS + SVG + CSS, zero dependencies. Native implementations for jQuery, React, Angular and ASP.NET Core are in <code>packages/</code>.</footer>
 
-<script src="../src/radial-menu.js"></script>
+<script src="../packages/vanilla/radial-menu.js"></script>
 <script>
   var sections = [
     { id: 'dashboard', label: 'Dashboard', icon: 'grid',   url: '#dashboard' },
@@ -71,14 +87,26 @@
   ];
   document.querySelectorAll('[data-menu]').forEach(function (el) {
     var status = el.parentElement.querySelector('[data-status]');
-    RadialMenu.mount(el, {
+    var custom = el.getAttribute('data-menu') === 'custom';
+    var menu = RadialMenu.mount(el, {
       sections: sections,
       activeId: 'dashboard',
-      variant: el.getAttribute('data-menu'),
+      variant: custom ? 'glass' : el.getAttribute('data-menu'),
+      sliceColor: custom ? '#1f2937' : undefined,
+      hoverColor: custom ? '#2563eb' : undefined,
+      fabColor: custom ? '#0f172a' : undefined,
       fabLabel: el.getAttribute('data-menu') === 'liquid' ? 'HOME' : 'MENU',
       position: 'static',
       onNavigate: function (s) { status.textContent = s.label; }
     });
+    if (custom) {
+      el.closest('.stage').querySelectorAll('[data-color]').forEach(function (input) {
+        input.addEventListener('input', function () {
+          var c = {}; c[input.getAttribute('data-color')] = input.value;
+          menu.setColors(c);
+        });
+      });
+    }
   });
 </script>
 </body>

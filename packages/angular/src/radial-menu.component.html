@@ -1,0 +1,74 @@
+<div #wheel class="rm-wheel">
+  <div class="rm-frost" aria-hidden="true"></div>
+  <svg [attr.id]="id + '-menu'" [attr.viewBox]="viewBox" role="menu" [attr.aria-hidden]="!isOpen()">
+    <defs>
+      <linearGradient [attr.id]="id + '-edge'" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" style="stop-color: var(--rm-edge-1)" />
+        <stop offset="100%" style="stop-color: var(--rm-edge-2)" />
+      </linearGradient>
+      <linearGradient [attr.id]="id + '-rim'" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" style="stop-color: var(--rm-rim-1)" />
+        <stop offset="50%" style="stop-color: var(--rm-rim-2)" />
+        <stop offset="100%" style="stop-color: var(--rm-rim-3)" />
+      </linearGradient>
+      <linearGradient [attr.id]="id + '-active'" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" style="stop-color: var(--rm-active-1)" />
+        <stop offset="100%" style="stop-color: var(--rm-active-2)" />
+      </linearGradient>
+    </defs>
+
+    <circle class="rm-ring" [attr.cx]="cx" [attr.cy]="cy" [attr.r]="ringRadius"
+            [attr.stroke]="'url(#' + id + '-rim)'" />
+
+    <g class="rm-slices"
+       [style.--rm-edge]="'url(#' + id + '-edge)'"
+       [style.--rm-active-fill]="'url(#' + id + '-active)'">
+      @for (slice of slices(); track slice.section.id; let i = $index) {
+        <path #slice class="rm-slice" role="menuitem" tabindex="-1"
+              [class.is-active]="i === activeIndex()"
+              [style.--rm-i]="i"
+              [attr.d]="slice.path"
+              [attr.aria-label]="slice.section.label"
+              [attr.aria-current]="i === activeIndex() ? 'page' : null"
+              (click)="select(i)"
+              (mouseenter)="showTip(i)"
+              (mouseleave)="hideTip()"
+              (keydown)="onSliceKey($event, i)" />
+      }
+    </g>
+
+    <path class="rm-arc" [attr.d]="arcPath()" />
+
+    <g class="rm-icons" aria-hidden="true">
+      @for (slice of slices(); track slice.section.id; let i = $index) {
+        @if (slice.shapes.length) {
+          <g class="rm-icon" [class.is-active]="i === activeIndex()" [attr.transform]="slice.iconTransform">
+            <g class="rm-icon-inner" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              @for (shape of slice.shapes; track $index) {
+                @switch (shape.tag) {
+                  @case ('path') { <path [attr.d]="shape.d" /> }
+                  @case ('rect') {
+                    <rect [attr.x]="shape.x" [attr.y]="shape.y" [attr.width]="shape.width"
+                          [attr.height]="shape.height" [attr.rx]="shape.rx ?? null" />
+                  }
+                  @case ('circle') { <circle [attr.cx]="shape.cx" [attr.cy]="shape.cy" [attr.r]="shape.r" /> }
+                }
+              }
+            </g>
+          </g>
+        }
+      }
+    </g>
+  </svg>
+</div>
+
+<button #fab class="rm-fab" type="button" aria-haspopup="menu"
+        [attr.aria-expanded]="isOpen()" [attr.aria-controls]="id + '-menu'"
+        (click)="onFabClick($event)" (keydown)="onFabKey($event)">
+  <span class="rm-fab-label">{{ fabLabel() }}</span>
+</button>
+
+<div class="rm-tooltip" role="presentation" [class.is-show]="tip().show"
+     [style.left.px]="tip().left" [style.top.px]="tip().top">
+  {{ tipLabel() }}
+</div>
