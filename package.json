@@ -1,14 +1,18 @@
 {
-  "name": "radial-menu",
-  "version": "0.1.0",
-  "description": "Radial navigation menu in SVG + vanilla JS, with Dark Glass, Neon and Liquid Glass variants and jQuery/React/Angular wrappers.",
-  "main": "src/radial-menu.js",
-  "types": "src/radial-menu.d.ts",
-  "style": "src/radial-menu.css",
-  "files": ["src", "wrappers"],
+  "name": "radial-menu-monorepo",
+  "private": true,
+  "description": "Radial navigation menu in SVG with native implementations for vanilla JS, jQuery, React, Angular and ASP.NET Core.",
+  "workspaces": [
+    "packages/vanilla",
+    "packages/jquery",
+    "packages/react",
+    "packages/angular"
+  ],
   "scripts": {
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "sync:css": "node scripts/sync-css.mjs",
+    "test": "node scripts/check.mjs",
+    "build": "npm run build --workspaces --if-present"
   },
-  "keywords": ["radial-menu", "pie-menu", "navigation", "svg", "glassmorphism", "react", "angular", "jquery"],
   "license": "MIT"
 }

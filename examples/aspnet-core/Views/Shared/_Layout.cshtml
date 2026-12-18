@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RadialMenu — ASP.NET Core</title>
+    <link rel="stylesheet" href="~/_content/RadialMenu.AspNetCore/radial-menu.css" asp-append-version="true" />
+    <style>body { margin: 0; min-height: 100vh; background: #0c0d10; color: #e7e8ec; font-family: system-ui, sans-serif; padding: 40px; }</style>
+</head>
+<body>
+    @RenderBody()
+
+    <radial-menu variant="Glass" fab-label="HOME">
+        <radial-menu-section id="home"     label="Home"     icon="home"  asp-controller="Home"     asp-action="Index" />
+        <radial-menu-section id="catalog"  label="Catalog"  icon="cube"  asp-controller="Catalog"  asp-action="Index" />
+        <radial-menu-section id="gallery"  label="Gallery"  icon="image" asp-controller="Gallery"  asp-action="Index" />
+        <radial-menu-section id="profile"  label="Profile"  icon="user"  asp-controller="Profile"  asp-action="Index" />
+        <radial-menu-section id="settings" label="Settings" icon="gear"  asp-controller="Settings" asp-action="Index" />
+        <radial-menu-section id="help"     label="Help"     icon="help"  asp-controller="Help"     asp-action="Index" />
+    </radial-menu>
+
+    <script src="~/_content/RadialMenu.AspNetCore/radial-menu.js" asp-append-version="true"></script>
+</body>
+</html>

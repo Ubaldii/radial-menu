@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Assets are served from ~/_content/RadialMenu.AspNetCore/ whatever the package id -->
+    <StaticWebAssetBasePath>_content/RadialMenu.AspNetCore</StaticWebAssetBasePath>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <PackageId>Ubaldii.RadialMenu.AspNetCore</PackageId>
+    <Version>0.2.0</Version>
+    <Description>Radial navigation menu for ASP.NET Core MVC and Razor Pages: a server-rendered tag helper plus a small behaviour script.</Description>
+    <PackageTags>radial-menu;pie-menu;navigation;svg;taghelper;aspnetcore</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/Ubaldii/radial-menu</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

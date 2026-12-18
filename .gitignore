@@ -4,3 +4,8 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+dist/
+bin/
+obj/
+.angular/
+examples/*/package-lock.json

@@ -1,0 +1,16 @@
+{
+  "name": "@ubaldii/jquery-radial-menu",
+  "version": "0.2.0",
+  "description": "Radial navigation menu as a native jQuery plugin (SVG).",
+  "main": "jquery.radial-menu.js",
+  "style": "radial-menu.css",
+  "exports": {
+    ".": "./jquery.radial-menu.js",
+    "./radial-menu.css": "./radial-menu.css"
+  },
+  "files": ["jquery.radial-menu.js", "radial-menu.css"],
+  "peerDependencies": { "jquery": ">=3.4" },
+  "keywords": ["radial-menu", "pie-menu", "navigation", "svg", "jquery-plugin", "ecosystem:jquery"],
+  "repository": { "type": "git", "url": "https://github.com/Ubaldii/radial-menu.git", "directory": "packages/jquery" },
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Prints the C# geometry and icons as JSON, so scripts/check.mjs can compare them with the JS implementations. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../RadialMenu.AspNetCore/RadialMenu.AspNetCore.csproj" />
+  </ItemGroup>
+</Project>
